@@ -45,11 +45,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/logger
       '@emdzej/csfs-manifest':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.0
+        version: 0.3.0
       '@emdzej/csfs-node':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.0
+        version: 0.3.0
       chalk:
         specifier: ^5.3.0
         version: 5.6.2
@@ -185,14 +185,17 @@ packages:
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
     engines: {node: '>=10'}
 
-  '@emdzej/csfs-core@0.2.0':
-    resolution: {integrity: sha512-rL5mwhjVRQg4XAa7p71hdt4SHIfGQ/mE+8mGtUCl6l4gVTDwcdzXlWHW1s0Zl81RfUnL214LxA48FzH4MI0ZEg==}
+  '@emdzej/csfs-core@0.3.0':
+    resolution: {integrity: sha512-iz/io4LGx+sA9ozHDd/ljrw2ZLN/rSbl4wZiFCuZCTVwlxYfoUk0okSdcHDvT+Y9Fg6wX5Z0SeAgUzNF6qDqjg==}
+    engines: {node: '>=22'}
 
-  '@emdzej/csfs-manifest@0.2.0':
-    resolution: {integrity: sha512-9TLRqryT2Fkmaz/4GLx5Hyb7YaknUzaC+mhhzrzz7nbBjzBrPh5ohXSqw0u80j0ye+DCd4831SbBp2nACjQiXw==}
+  '@emdzej/csfs-manifest@0.3.0':
+    resolution: {integrity: sha512-kM+ZtrBauWTXnHKZ8/Hkju+s1ixJbJZgj2g9ehgJ0XB1bmkmRJdYrAQBrSZfBgGF798sEv8MiVGVXDj5KVAJZA==}
+    engines: {node: '>=22'}
 
-  '@emdzej/csfs-node@0.2.0':
-    resolution: {integrity: sha512-K493yQbO6FbU+maAQQke0ctbjHVZZ32F5lrzgitFKG+RbkS4x/0OX05GOclaPcwYysmaTbokPspY2sVO7ZuOZg==}
+  '@emdzej/csfs-node@0.3.0':
+    resolution: {integrity: sha512-aM4rEfUkkuKTpGdXKGSDIU0c//QPUJriRuL69DEktwck/uUqGcEGZH78BHunSEmKZrZQvPThhbqNcqxRevczEQ==}
+    engines: {node: '>=22'}
 
   '@eslint-community/eslint-utils@4.10.1':
     resolution: {integrity: sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg==}
@@ -1502,15 +1505,15 @@ snapshots:
 
   '@alloc/quick-lru@5.2.0': {}
 
-  '@emdzej/csfs-core@0.2.0': {}
+  '@emdzej/csfs-core@0.3.0': {}
 
-  '@emdzej/csfs-manifest@0.2.0':
+  '@emdzej/csfs-manifest@0.3.0':
     dependencies:
-      '@emdzej/csfs-core': 0.2.0
+      '@emdzej/csfs-core': 0.3.0
 
-  '@emdzej/csfs-node@0.2.0':
+  '@emdzej/csfs-node@0.3.0':
     dependencies:
-      '@emdzej/csfs-core': 0.2.0
+      '@emdzej/csfs-core': 0.3.0
 
   '@eslint-community/eslint-utils@4.10.1(eslint@9.39.4(jiti@1.21.7))':
     dependencies:

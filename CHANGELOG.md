@@ -157,6 +157,17 @@ behaviour rather than a changelog:
   and the pretty transport were run against the built logger; level filtering
   and the `category` binding are unchanged.
 
+- **csfs 0.2.0 → 0.3.0** (`@emdzej/csfs-manifest`, `@emdzej/csfs-node`, used by
+  `data manifest`). None of the helpers 0.3.0 stopped re-exporting were
+  imported here. Rebuilt against the real INPA install, the manifest is
+  byte-identical to the 0.2.0 build apart from `builtAt` — 12,469 files, every
+  size equal — and it builds in 0.21 s instead of 0.57 s, now that `csfs-node`
+  stats a listing's entries concurrently. Output with and without `--archive`
+  passes 0.3.0's stricter `parseManifest`, which now normalises keys and
+  validates sizes and archives. Also inherited: a symlink loop no longer
+  recurses until the path is too long, and on a case-folding disk entries keep
+  the spelling on disk.
+
 Deliberately not updated: **tailwindcss 4** (its CSS-first config replaces the
 JS preset this package *is*), **TypeScript 7** (the native compiler; wait for
 svelte-check), **@types/node 26** (CI and the apps run Node 22), and **eslint
@@ -266,5 +277,5 @@ bytes.
 prints a note when run. It goes when the last consumer stops reading an
 `index.json`.
 
-New dependencies: `@emdzej/csfs-manifest` and `@emdzej/csfs-node` at `^0.2.0`.
+New dependencies: `@emdzej/csfs-manifest` and `@emdzej/csfs-node`, now at `^0.3.0`.
 A PolyForm project depending on MIT is fine; the reverse would not be.
