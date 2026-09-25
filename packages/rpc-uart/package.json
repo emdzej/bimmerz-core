@@ -3,6 +3,7 @@
   "version": "0.1.1",
   "type": "module",
   "description": "Typed client for the bimmerz-box dongle's /rpc/uart/<n> endpoint. Built on @emdzej/bimmerz-rpc-core.",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {

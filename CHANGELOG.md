@@ -88,6 +88,30 @@ and its `close` event, which a real socket fills with a network round trip.
 - The description said "zinc-based"; the palette is slate. The doc comment
   sent readers to `@emdzej/bimmerz-ui` for `applyTheme()`, which lives here.
 
+### Packaging — every package
+
+- **No published package declared or contained a licence.** The LICENSE sat
+  only at the repo root, and npm packs a LICENSE from the package directory,
+  not above it, so every tarball went out unlicensed — for a PolyForm
+  Noncommercial project, the one term that matters most. Each package now has
+  `"license": "PolyForm-Noncommercial-1.0.0"` (a valid SPDX identifier) and its
+  own copy of LICENSE. This needs a release to reach npm, hence the bumps:
+  `ignore` 0.1.1, `logger` 0.1.3, `ui` 0.2.1; the others were already moving.
+- **`logger` shipped its test suite.** `src/**/*` included `logger.test.ts`, so
+  `dist/logger.test.js` — which imports vitest — was in the published tarball.
+  Tests are now excluded from the build.
+- **The CLI shipped its source and build cache.** With no `files` field the
+  tarball carried `src/`, `tsconfig.json`, a 44.5 kB `tsbuildinfo` and a
+  `.turbo` log. It now ships `dist` only.
+- **`ui` and `cli` were never linted.** Neither had a `lint` script, so
+  `turbo run lint` skipped them. Both pass as they stand.
+
+### CI
+
+- **Publishing ran no checks.** `publish.yml` built and then published, so a
+  release shipped whatever the tagged commit did — and npm versions are
+  immutable. It now runs `pnpm run ci` (build, lint, typecheck, test) first.
+
 ### Tests
 
 The three rpc packages had none. There are now 12, over a fake WebSocket

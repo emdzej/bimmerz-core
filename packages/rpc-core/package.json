@@ -3,6 +3,7 @@
   "version": "0.1.1",
   "type": "module",
   "description": "JSON-RPC 2.0 over WebSocket client used by the bimmerz-box dongle's /rpc endpoints. Transport-only \u2014 protocol-specific clients (UART, CAN, ...) build on top.",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {

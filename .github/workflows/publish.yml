@@ -45,8 +45,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm build
+      # The gate. This was `pnpm build` alone, so a release published whatever
+      # the tagged commit happened to do — lint, typecheck and tests never ran
+      # between "cut a release" and "on npm", where versions are immutable.
+      # `ci` is build + lint + typecheck + test, the same as CI runs.
+      - name: Build, lint, typecheck, test
+        run: pnpm run ci
 
       # `pnpm -r publish` walks the workspace, skips private packages
       # (the monorepo root is `"private": true`; `@emdzej/bimmerz-ui`

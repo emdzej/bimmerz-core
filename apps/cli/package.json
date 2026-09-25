@@ -2,12 +2,14 @@
   "name": "@emdzej/bimmerz-cli",
   "version": "0.2.0",
   "description": "bimmerz CLI \u2014 bundle and index BMW INPA/EDIABAS/NCS installs for web tools.",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "bin": {
     "bimmerz": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",
+    "lint": "eslint .",
     "clean": "rm -rf dist .turbo *.tsbuildinfo",
     "dev": "tsc --watch"
   },
@@ -31,5 +33,8 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "files": [
+    "dist"
+  ]
 }
