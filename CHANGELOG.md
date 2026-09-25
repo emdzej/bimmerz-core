@@ -6,7 +6,7 @@ Every package shares **one version** and is released together — see
 [AGENTS.md](AGENTS.md#versioning). Entries are grouped by package inside each
 release.
 
-## 0.3.0 — unreleased
+## 0.3.0 — 2026-09-25
 
 **The first release with one version across every package.** Until now each
 package was versioned on its own, and consumers had to work out which
