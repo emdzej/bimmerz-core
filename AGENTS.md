@@ -33,9 +33,17 @@ consumer repos can publish-and-consume via npm pre-release tags.
 
 ## Versioning
 
-Independent per package. Apps consume via `^x.y.z`. No enforced lockstep —
-breaking changes get a major bump and the consumer migrates on its own
-schedule.
+**One version for every package**, carried by the root `package.json`. They
+are released together, so a consumer should never have to work out which
+combination of `bimmerz-*` versions is coherent — `^0.3.0` of each is.
+
+To bump, change the root and every `packages/*` and `apps/*` package.json to
+the same value; `pnpm check:versions` fails if any disagree, and so does CI
+and the publish workflow. A package that did not change still takes the new
+version. That costs an occasional no-op release and buys never having to ask.
+
+This replaced independent versioning in 0.3.0, the first lockstep release.
+Before 1.0 a minor bump is where features and fixes that change behaviour land.
 
 ## Svelte packaging convention
 

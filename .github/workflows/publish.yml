@@ -45,6 +45,21 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Every package shares the root's version, and a release publishes that
+      # version. Checked before anything is built, because npm versions are
+      # immutable: a tag that disagrees with the tree, or one package left
+      # behind, would publish something other than what the release says.
+      # The release tag is the version, with or without a leading `v`;
+      # a manual run checks the tree against itself.
+      #
+      # Passed through `env`, never interpolated into `run:` — `${{ }}` is
+      # substituted before the shell parses the line, and a tag name may
+      # legally contain `$(`.
+      - name: Versions agree with each other and with the release
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: node scripts/check-versions.mjs "$RELEASE_TAG"
+
       # The gate. This was `pnpm build` alone, so a release published whatever
       # the tagged commit happened to do — lint, typecheck and tests never ran
       # between "cut a release" and "on npm", where versions are immutable.

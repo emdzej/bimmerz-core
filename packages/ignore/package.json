@@ -1,8 +1,8 @@
 {
   "name": "@emdzej/bimmerz-ignore",
-  "version": "0.1.1",
+  "version": "0.3.0",
   "type": "module",
-  "description": "Gitignore-style file filtering and directory walking for bimmerz tools — wraps the `ignore` package with case-insensitive matching and an async walker.",
+  "description": "Gitignore-style file filtering and directory walking for bimmerz tools \u2014 wraps the `ignore` package with case-insensitive matching and an async walker.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

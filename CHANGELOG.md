@@ -2,13 +2,27 @@
 
 Notable changes, newest first.
 
-Packages here are versioned **independently** — see [AGENTS.md](AGENTS.md#versioning) —
-so each entry says which package moved and to what. Apps consume via `^x.y.z`
-and migrate on their own schedule.
+Every package shares **one version** and is released together — see
+[AGENTS.md](AGENTS.md#versioning). Entries are grouped by package inside each
+release.
 
-## 2026-09-25
+## 0.3.0 — unreleased
 
-### `@emdzej/bimmerz-rpc-core` 0.1.0 → 0.1.1
+**The first release with one version across every package.** Until now each
+package was versioned on its own, and consumers had to work out which
+combination was coherent: logger was at 0.1.2, ui at 0.2.0, vfs at 0.2.0, the
+rest at 0.1.0. Everything is now 0.3.0 — the lowest version that is a valid
+bump for all of them — and `pnpm check:versions` fails in CI and in the publish
+workflow if any package drifts from the root.
+
+**Consumers must widen their ranges.** A caret on a 0.x version admits patches
+only, so an app on `^0.1.2` of logger will not pick up 0.3.0. Move every
+`@emdzej/bimmerz-*` dependency to `^0.3.0` together.
+
+Nothing between the last published versions and this one was ever released,
+so every change below — from both working sessions — lands in 0.3.0.
+
+### `@emdzej/bimmerz-rpc-core`
 
 Connection lifecycle fixes. All of them lived in the gap between `ws.close()`
 and its `close` event, which a real socket fills with a network round trip.
@@ -33,7 +47,7 @@ and its `close` event, which a real socket fills with a network round trip.
 - **A non-envelope frame threw inside `onmessage`.** `null`, `5` or `"x"` parse
   as JSON, and `"error" in` throws on a primitive; nothing caught it.
 
-### `@emdzej/bimmerz-rpc-can` / `@emdzej/bimmerz-rpc-uart` 0.1.0 → 0.1.1
+### `@emdzej/bimmerz-rpc-can` / `@emdzej/bimmerz-rpc-uart`
 
 - **A failed first connect leaked a reconnect loop.** With `autoReconnect`,
   `connectCan`/`connectUart` rethrew the error but never closed the client, and
@@ -41,9 +55,7 @@ and its `close` event, which a real socket fills with a network round trip.
   every `reconnectDelayMs`, for ever, with nothing able to stop it. The client
   is now closed before the error is rethrown.
 
-### `@emdzej/bimmerz-cli` 0.2.0 — fixed before release
-
-0.2.0 has not been published, so these land in it rather than in a 0.2.1.
+### `@emdzej/bimmerz-cli` — fixes to `data manifest` and `bundle`
 
 - **`bimmerz bundle` zipped its own output.** The zip was opened before the
   walk, and nothing excluded it, so `bimmerz bundle .` from inside an install
@@ -65,10 +77,10 @@ and its `close` event, which a real socket fills with a network round trip.
   colon in the archive path — `C:\x.zip:/drawings` — no longer truncates it
   to `C`, and `:relative` is accepted alongside `:basename`.
 - **`data manifest -o` is now `--output`**, matching `bundle`. It was
-  `--out`; nothing depends on it yet because 0.2.0 is unreleased.
-- **`bimmerz --version` said 0.1.0.** It is read from `package.json` now.
+  `--out`; nothing depends on it, since it never shipped.
+- **`bimmerz --version` reported a stale version.** It is read from `package.json` now.
 
-### `@emdzej/bimmerz-theme` 0.1.0 → 0.1.1
+### `@emdzej/bimmerz-theme`
 
 - **The documented CSS order dropped every token.** The README, the
   `tokens.css` header and the preset's doc comment all showed
@@ -83,7 +95,7 @@ and its `close` event, which a real socket fills with a network round trip.
   `tailwind.config.cjs` could not load the preset at all. It now has `types`
   first (TypeScript takes the first condition it recognises, and after `import`
   it was never reached), `import`, and a `default`, plus top-level `main` and
-  `types`. Verified against the published 0.1.0, which fails, and this, which
+  `types`. Verified against the published theme 0.1.0, which fails, and this, which
   resolves for ESM, `require()` and `./tokens.css`.
 - The description said "zinc-based"; the palette is slate. The doc comment
   sent readers to `@emdzej/bimmerz-ui` for `applyTheme()`, which lives here.
@@ -95,8 +107,8 @@ and its `close` event, which a real socket fills with a network round trip.
   not above it, so every tarball went out unlicensed — for a PolyForm
   Noncommercial project, the one term that matters most. Each package now has
   `"license": "PolyForm-Noncommercial-1.0.0"` (a valid SPDX identifier) and its
-  own copy of LICENSE. This needs a release to reach npm, hence the bumps:
-  `ignore` 0.1.1, `logger` 0.1.3, `ui` 0.2.1; the others were already moving.
+  own copy of LICENSE. None of the tarballs already on npm has one; it arrives
+  with 0.3.0.
 - **`logger` shipped its test suite.** `src/**/*` included `logger.test.ts`, so
   `dist/logger.test.js` — which imports vitest — was in the published tarball.
   Tests are now excluded from the build.
@@ -165,9 +177,8 @@ is rooted at the repo and so matches nothing — exit 1, after which turbo kills
 the sibling test tasks and the logger reports a misleading "Worker exited
 unexpectedly". Test files are excluded from the build so they do not ship.
 
-## 2026-09-16
 
-### `@emdzej/bimmerz-vfs` 0.2.0 → 0.3.0 — deprecated
+### `@emdzej/bimmerz-vfs` — deprecated
 
 **Superseded by [csfs](https://github.com/emdzej/csfs).** Marked deprecated in
 `package.json`, on every exported symbol with `@deprecated` (so a consumer sees
@@ -200,7 +211,7 @@ Registry-level deprecation is separate — `package.json` cannot set it, so an
 install does not warn until `npm deprecate` is run against the published
 versions.
 
-### `@emdzej/bimmerz-cli` 0.1.0 → 0.2.0
+### `@emdzej/bimmerz-cli` — `data manifest`
 
 **Added `bimmerz data manifest <dir>`** — writes one flat `csfs-manifest.json`
 describing a tree, for `@emdzej/csfs-http` to serve over static HTTP. This is

@@ -5,8 +5,8 @@ loggers, and utility packages consumed by [`inpax`](https://github.com/emdzej/in
 [`ncsx`](https://github.com/emdzej/ncsx), [`ediabasx`](https://github.com/emdzej/ediabasx),
 and [`xbusx`](https://github.com/emdzej/xbusx).
 
-Every package here is independently versioned and publishable. Apps in the
-sibling repos consume them as ordinary npm dependencies.
+Every package here is publishable and they share **one version**, released
+together. Apps in the sibling repos consume them as ordinary npm dependencies.
 
 ## Packages
 
@@ -76,8 +76,8 @@ copy that shape for any future Svelte package in this workspace.
 - **Linting**: shared `eslint.config.js` at the root — TS-aware via
   `typescript-eslint`. No app-specific overrides for now.
 - **Testing**: `vitest` from the root, picking up `packages/**/src/**/*.test.ts`.
-- **Versioning**: independent — bump per package, no enforced lockstep.
-  Apps consume via `^x.y.z` so patch/minor bumps flow without coordination.
+- **Versioning**: one version across every package, enforced by
+  `pnpm check:versions`. See [AGENTS.md](AGENTS.md#versioning).
 
 ## License
 
