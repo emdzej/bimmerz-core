@@ -2,7 +2,7 @@
   "name": "@emdzej/bimmerz-ignore",
   "version": "0.1.1",
   "type": "module",
-  "description": "Gitignore-style file filtering and directory walking for bimmerz tools \u2014 wraps the `ignore` package with case-insensitive matching and an async walker.",
+  "description": "Gitignore-style file filtering and directory walking for bimmerz tools — wraps the `ignore` package with case-insensitive matching and an async walker.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -24,7 +24,7 @@
     "clean": "rm -rf dist .turbo *.tsbuildinfo"
   },
   "dependencies": {
-    "ignore": "^5.3.2"
+    "ignore": "^7.0.10"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

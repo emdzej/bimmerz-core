@@ -129,6 +129,22 @@ and its `close` event, which a real socket fills with a network round trip.
 - Minor updates: typescript-eslint 8.70, turbo 2.11, prettier 3.9, svelte 5.57,
   svelte-check 4.7.
 
+Runtime dependencies, which reach users and were each checked against real
+behaviour rather than a changelog:
+
+- **ignore 5 → 7** (`bimmerz-ignore`). Against the real 13,048-file INPA
+  install and its `.bimmerzignore` — negations, directory-only rules and the
+  `EDIABAS/Bin` whitelist — `bundle --dry-run` made identical keep/skip
+  decisions on all 12,903 files, and `data manifest` listed the same 12,469.
+- **commander 12 → 15** (`bimmerz-cli`). Every option, positional and
+  negation behaves as before, with one intended change: an **excess argument is
+  now an error** (`too many arguments for 'bundle'`) where 12 silently dropped
+  it. commander 15 needs **Node ≥ 22.12**, now declared in the CLI's `engines`;
+  Node 20 has been end-of-life since April 2026.
+- **pino 9 → 10, pino-pretty 11 → 13** (`bimmerz-logger`). Both the JSON sink
+  and the pretty transport were run against the built logger; level filtering
+  and the `category` binding are unchanged.
+
 Deliberately not updated: **tailwindcss 4** (its CSS-first config replaces the
 JS preset this package *is*), **TypeScript 7** (the native compiler; wait for
 svelte-check), **@types/node 26** (CI and the apps run Node 22), and **eslint
