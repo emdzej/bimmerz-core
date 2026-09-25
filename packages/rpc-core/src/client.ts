@@ -50,6 +50,8 @@ export class RpcClient {
   private _status: RpcStatus = "idle";
   private explicitClose = false;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  /** The in-flight connect, shared by concurrent callers. */
+  private connecting: Promise<void> | null = null;
 
   constructor(url: string, options: RpcClientOptions = {}) {
     this.url = url;
@@ -60,14 +62,48 @@ export class RpcClient {
     return this._status;
   }
 
-  /** Open the WebSocket and resolve when the server accepts the upgrade. */
+  /**
+   * Open the WebSocket and resolve when the server accepts the upgrade.
+   *
+   * Calls made while a connect is in flight share it rather than opening a
+   * second socket. Calls made while a previous socket is still `closing`
+   * replace it: the old socket is disowned, and its late `close` event no
+   * longer touches this client.
+   */
   connect(): Promise<void> {
-    return new Promise<void>((resolve, reject) => {
-      if (this._status === "open") return resolve();
-      this.explicitClose = false;
-      const WS = this.options.WebSocketImpl ?? (globalThis as { WebSocket?: typeof WebSocket }).WebSocket;
+    if (this._status === "open") return Promise.resolve();
+    if (this.connecting) return this.connecting;
+
+    this.explicitClose = false;
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    if (this.ws) {
+      // A socket still draining after `close()`. Its requests can never be
+      // answered, and once it is disowned its own `onclose` will not reject
+      // them — so they are failed here, where the ownership changes.
+      this.failAllPending(new RpcDisconnectedError("socket replaced by a new connection"));
+      this.ws = null;
+    }
+
+    const attempt = new Promise<void>((resolve, reject) => {
+      // One settlement per attempt. `onerror` and `onclose` both fire for a
+      // failed handshake, and `onclose` fires again much later for a socket
+      // that did open; only the first outcome counts.
+      let settled = false;
+      const settle = (err?: Error): void => {
+        if (settled) return;
+        settled = true;
+        if (err) reject(err);
+        else resolve();
+      };
+
+      const WS =
+        this.options.WebSocketImpl ?? (globalThis as { WebSocket?: typeof WebSocket }).WebSocket;
       if (!WS) {
-        return reject(new Error("WebSocket implementation not available"));
+        settle(new Error("WebSocket implementation not available"));
+        return;
       }
       this.setStatus("connecting");
       let ws: WebSocket;
@@ -75,22 +111,34 @@ export class RpcClient {
         ws = new WS(this.url);
       } catch (e) {
         this.setStatus("closed");
-        return reject(e as Error);
+        settle(e as Error);
+        return;
       }
       this.ws = ws;
+
+      // Every handler checks it still owns the client. Without that, a
+      // superseded socket's late `close` nulled the live socket, marked the
+      // client `closed` while it was open, rejected the new socket's requests
+      // and scheduled a reconnect on top of a working connection.
       ws.onopen = () => {
+        if (this.ws !== ws) return;
         this.setStatus("open");
-        resolve();
+        settle();
       };
       ws.onerror = () => {
-        if (this._status === "connecting") {
-          reject(new Error("WebSocket connect failed"));
-        }
+        if (this.ws !== ws) return;
+        settle(new Error("WebSocket connect failed"));
       };
       ws.onclose = () => {
+        if (this.ws !== ws) return;
+        this.ws = null;
         this.setStatus("closed");
         this.failAllPending(new RpcDisconnectedError("socket closed before response"));
-        this.ws = null;
+        // No-op if the socket had opened. If it had not — including `close()`
+        // called mid-handshake, which moves the status to `closing` so the
+        // old `onerror` check never matched — this is what stops `connect()`
+        // from hanging for ever.
+        settle(new RpcDisconnectedError("socket closed before it opened"));
         if (this.options.autoReconnect && !this.explicitClose) {
           const delay = this.options.reconnectDelayMs ?? 1000;
           this.reconnectTimer = setTimeout(() => {
@@ -100,9 +148,20 @@ export class RpcClient {
         }
       };
       ws.onmessage = (ev: MessageEvent) => {
+        if (this.ws !== ws) return;
         this.handleMessage(typeof ev.data === "string" ? ev.data : "");
       };
     });
+
+    // Cleared once settled rather than inside `settle`: the executor can
+    // settle synchronously (no WebSocket, constructor throws), before this
+    // assignment runs, which would otherwise leave a dead promise cached.
+    this.connecting = attempt;
+    const clear = (): void => {
+      if (this.connecting === attempt) this.connecting = null;
+    };
+    attempt.then(clear, clear);
+    return attempt;
   }
 
   /** Close the WebSocket. Disables auto-reconnect for the rest of the lifetime. */
@@ -168,10 +227,17 @@ export class RpcClient {
       this.notifyHandlers.set(method, set);
     }
     const h = handler as NotificationHandler;
-    set.add(h);
+    const owned = set;
+    owned.add(h);
     return () => {
-      set!.delete(h);
-      if (set!.size === 0) this.notifyHandlers.delete(method);
+      owned.delete(h);
+      // Only drop the map entry if it is still *this* set. Once the last
+      // handler leaves, a later `on()` creates a fresh set; calling a stale
+      // unsubscribe again used to delete that one, silently cutting off
+      // every subscriber registered since.
+      if (owned.size === 0 && this.notifyHandlers.get(method) === owned) {
+        this.notifyHandlers.delete(method);
+      }
     };
   }
 
@@ -193,12 +259,17 @@ export class RpcClient {
 
   private handleMessage(text: string): void {
     if (!text) return;
-    let msg: JsonRpcInboundMessage;
+    let parsed: unknown;
     try {
-      msg = JSON.parse(text) as JsonRpcInboundMessage;
+      parsed = JSON.parse(text);
     } catch {
       return;
     }
+    // `null`, `5` or `"x"` are valid JSON but not envelopes, and `"error" in`
+    // throws on a primitive — inside a WebSocket event handler, where nothing
+    // catches it. Batch arrays are not something this server sends.
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return;
+    const msg = parsed as JsonRpcInboundMessage;
     if ("error" in msg && msg.error) {
       const p = this.pending.get(msg.id);
       if (p) {

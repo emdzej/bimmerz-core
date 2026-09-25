@@ -86,12 +86,24 @@ export class UartClient {
   }
 }
 
-/** Convenience: build the WS URL, open it, and wrap in a UartClient. */
+/**
+ * Convenience: open `url` and wrap the connection in a UartClient.
+ *
+ * If the first connect fails the client is closed before the error is
+ * rethrown. The caller never receives `rpc` in that case, so with
+ * `autoReconnect` on nothing else could stop its retry loop — an unplugged
+ * dongle meant a new WebSocket every `reconnectDelayMs`, for ever.
+ */
 export async function connectUart(
   url: string,
   options?: RpcClientOptions,
 ): Promise<{ uart: UartClient; rpc: RpcClient }> {
   const rpc = new RpcClient(url, options);
-  await rpc.connect();
+  try {
+    await rpc.connect();
+  } catch (e) {
+    rpc.close();
+    throw e;
+  }
   return { uart: new UartClient(rpc), rpc };
 }

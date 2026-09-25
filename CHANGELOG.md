@@ -6,6 +6,56 @@ Packages here are versioned **independently** — see [AGENTS.md](AGENTS.md#vers
 so each entry says which package moved and to what. Apps consume via `^x.y.z`
 and migrate on their own schedule.
 
+## 2026-09-25
+
+### `@emdzej/bimmerz-rpc-core` 0.1.0 → 0.1.1
+
+Connection lifecycle fixes. All of them lived in the gap between `ws.close()`
+and its `close` event, which a real socket fills with a network round trip.
+
+- **A superseded socket could break the live one.** `close()` then `connect()`
+  opened a second socket while the first was still draining. When the first
+  one finished, its `onclose` nulled the *new* socket, reported `closed` while
+  it was open, rejected its pending requests and scheduled a reconnect on top of
+  a working connection. The same happened when two callers raced `connect()`.
+  Every socket handler now checks that its socket is still the current one, and
+  concurrent `connect()` calls share one in-flight attempt.
+- **`connect()` could hang for ever.** Calling `close()` mid-handshake moved the
+  status to `closing`, so the `onerror` check for `connecting` never matched and
+  nothing rejected. `onclose` now settles an attempt that never opened.
+- **Requests on a replaced socket were stranded.** Once disowned, a draining
+  socket's `onclose` no longer rejects anything, so they are failed with
+  `RpcDisconnectedError` when the new connection takes over, instead of waiting
+  out the 30 s timeout.
+- **A stale unsubscribe could cut off later subscribers.** Calling an `on()`
+  unsubscribe twice deleted whichever handler set was current for that method —
+  including one created after the first call — so `can.rx` silently stopped.
+- **A non-envelope frame threw inside `onmessage`.** `null`, `5` or `"x"` parse
+  as JSON, and `"error" in` throws on a primitive; nothing caught it.
+
+### `@emdzej/bimmerz-rpc-can` / `@emdzej/bimmerz-rpc-uart` 0.1.0 → 0.1.1
+
+- **A failed first connect leaked a reconnect loop.** With `autoReconnect`,
+  `connectCan`/`connectUart` rethrew the error but never closed the client, and
+  the caller never received it — so an unplugged dongle meant a new WebSocket
+  every `reconnectDelayMs`, for ever, with nothing able to stop it. The client
+  is now closed before the error is rethrown.
+
+### Tests
+
+The three rpc packages had none. There are now 12, over a fake WebSocket
+whose `close` event fires only when the test says so — which is what lets a
+test put a second `connect()` inside the drain. Against the previous code 8 of
+them fail, one per bug; the other 4 guard behaviour that must not change
+(reconnect after a real drop, none after `close()`, retry after a failed
+handshake, no stale promise cached after a synchronous failure).
+
+Each package has its own `vitest.config.ts`, as `logger` does. Without it,
+`vitest run` from inside a package inherits the root config, whose `include`
+is rooted at the repo and so matches nothing — exit 1, after which turbo kills
+the sibling test tasks and the logger reports a misleading "Worker exited
+unexpectedly". Test files are excluded from the build so they do not ship.
+
 ## 2026-09-16
 
 ### `@emdzej/bimmerz-vfs` 0.2.0 → 0.3.0 — deprecated

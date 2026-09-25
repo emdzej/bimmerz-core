@@ -102,12 +102,24 @@ export class CanClient {
   }
 }
 
-/** Convenience: build the WS URL, open it, and wrap in a CanClient. */
+/**
+ * Convenience: open `url` and wrap the connection in a CanClient.
+ *
+ * If the first connect fails the client is closed before the error is
+ * rethrown. The caller never receives `rpc` in that case, so with
+ * `autoReconnect` on nothing else could stop its retry loop — an unplugged
+ * dongle meant a new WebSocket every `reconnectDelayMs`, for ever.
+ */
 export async function connectCan(
   url: string,
   options?: RpcClientOptions,
 ): Promise<{ can: CanClient; rpc: RpcClient }> {
   const rpc = new RpcClient(url, options);
-  await rpc.connect();
+  try {
+    await rpc.connect();
+  } catch (e) {
+    rpc.close();
+    throw e;
+  }
   return { can: new CanClient(rpc), rpc };
 }
