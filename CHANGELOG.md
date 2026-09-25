@@ -112,6 +112,28 @@ and its `close` event, which a real socket fills with a network round trip.
   release shipped whatever the tagged commit did — and npm versions are
   immutable. It now runs `pnpm run ci` (build, lint, typecheck, test) first.
 
+### Dependencies
+
+`pnpm audit`: **23 advisories → 0** (it was 1 critical, 13 high, 8 moderate,
+1 low — all in dev tooling; production dependencies had none throughout).
+
+- **vitest 2.1.9 → 5.0.1**, which was the root of the critical advisory and
+  most of the highs through its vite/esbuild/nanoid/postcss chain. `vite ^8`
+  is now declared at the root: vitest 5 takes vite as a peer, and pnpm had
+  satisfied it from a stale vite 5.4.21 entry, which fails at startup with
+  `ERR_PACKAGE_PATH_NOT_EXPORTED: './module-runner'`.
+- The remaining advisories were transitive — brace-expansion and js-yaml under
+  eslint 9, postcss and postcss-selector-parser under tailwind 3 — and had
+  fixed releases inside the ranges their parents already accept, so they were
+  updated in place without a major bump of either.
+- Minor updates: typescript-eslint 8.70, turbo 2.11, prettier 3.9, svelte 5.57,
+  svelte-check 4.7.
+
+Deliberately not updated: **tailwindcss 4** (its CSS-first config replaces the
+JS preset this package *is*), **TypeScript 7** (the native compiler; wait for
+svelte-check), **@types/node 26** (CI and the apps run Node 22), and **eslint
+10** (no advisory left to motivate it).
+
 ### Tests
 
 The three rpc packages had none. There are now 12, over a fake WebSocket

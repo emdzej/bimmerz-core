@@ -2,7 +2,7 @@
   "name": "@emdzej/bimmerz-rpc-core",
   "version": "0.1.1",
   "type": "module",
-  "description": "JSON-RPC 2.0 over WebSocket client used by the bimmerz-box dongle's /rpc endpoints. Transport-only \u2014 protocol-specific clients (UART, CAN, ...) build on top.",
+  "description": "JSON-RPC 2.0 over WebSocket client used by the bimmerz-box dongle's /rpc endpoints. Transport-only — protocol-specific clients (UART, CAN, ...) build on top.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -27,7 +27,7 @@
   "devDependencies": {
     "@types/node": "^22.13.1",
     "typescript": "^5.7.3",
-    "vitest": "^2.1.8"
+    "vitest": "^5.0.1"
   },
   "publishConfig": {
     "access": "public"
