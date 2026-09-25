@@ -68,6 +68,26 @@ and its `close` event, which a real socket fills with a network round trip.
   `--out`; nothing depends on it yet because 0.2.0 is unreleased.
 - **`bimmerz --version` said 0.1.0.** It is read from `package.json` now.
 
+### `@emdzej/bimmerz-theme` 0.1.0 → 0.1.1
+
+- **The documented CSS order dropped every token.** The README, the
+  `tokens.css` header and the preset's doc comment all showed
+  `@import "@emdzej/bimmerz-theme/tokens.css"` *after* the `@tailwind`
+  directives. CSS only honours an `@import` that precedes every other rule, so
+  `postcss-import` drops it with a warning and `bg-base` and the rest render
+  transparent. All three now put it first, and the README says why. No app was
+  affected: inpax, ncsx, nfsx, dashx and ediabasx all import it first already —
+  they had worked around the docs.
+- **`require()` failed with `ERR_PACKAGE_PATH_NOT_EXPORTED`.** The `.` export
+  had only `import` and `types` conditions, so a CommonJS
+  `tailwind.config.cjs` could not load the preset at all. It now has `types`
+  first (TypeScript takes the first condition it recognises, and after `import`
+  it was never reached), `import`, and a `default`, plus top-level `main` and
+  `types`. Verified against the published 0.1.0, which fails, and this, which
+  resolves for ESM, `require()` and `./tokens.css`.
+- The description said "zinc-based"; the palette is slate. The doc comment
+  sent readers to `@emdzej/bimmerz-ui` for `applyTheme()`, which lives here.
+
 ### Tests
 
 The three rpc packages had none. There are now 12, over a fake WebSocket

@@ -30,15 +30,15 @@
  * };
  *
  * // app/src/app.css
+ * @import "@emdzej/bimmerz-theme/tokens.css";
+ *
  * @tailwind base;
  * @tailwind components;
  * @tailwind utilities;
- * @import "@emdzej/bimmerz-theme/tokens.css";
  * ```
  *
- * Plus a tiny boot script (or the `applyTheme()` helper from
- * `@emdzej/bimmerz-ui`) to set `<html class="dark">` based on the
- * user's preference.
+ * Plus a tiny boot script (or `applyTheme()` from this package) to set
+ * `<html class="dark">` based on the user's preference.
  */
 
 import type { Config } from "tailwindcss";

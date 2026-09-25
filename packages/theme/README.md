@@ -27,11 +27,17 @@ export default {
 
 ```css
 /* src/app.css */
+@import "@emdzej/bimmerz-theme/tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import "@emdzej/bimmerz-theme/tokens.css";
 ```
+
+`@import` has to come first. CSS only honours an `@import` that precedes every
+other rule, so one placed after the `@tailwind` directives is dropped — by
+`postcss-import`, which Vite uses, with only a warning — and no token colour
+loads: `bg-base` and the rest render transparent.
 
 ```ts
 // src/main.ts — apply on boot

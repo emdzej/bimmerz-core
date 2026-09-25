@@ -1,12 +1,15 @@
 {
   "name": "@emdzej/bimmerz-theme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "description": "Shared Tailwind preset + CSS variables for the bimmerz app family — zinc-based light/dark token system, per-app accent override.",
+  "description": "Shared Tailwind preset + CSS variables for the bimmerz app family \u2014 slate-based light/dark token system, per-app accent override.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "default": "./dist/index.js"
     },
     "./tokens.css": "./tokens.css"
   },
