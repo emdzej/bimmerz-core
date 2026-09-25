@@ -47,11 +47,11 @@ import {
 import { nodeFileSystem } from "@emdzej/csfs-node";
 
 interface ManifestCliOptions {
-  out?: string;
+  output?: string;
   label?: string;
   ignore?: string;
   defaultIgnore?: boolean;
-  archive?: string[];
+  archive: string[];
   pretty?: boolean;
   dryRun?: boolean;
   verbose?: boolean;
@@ -60,7 +60,8 @@ interface ManifestCliOptions {
 export const manifestCommand = new Command("manifest")
   .description("Write a flat csfs-manifest.json describing the tree, for serving over HTTP.")
   .argument("<dir>", "Directory to describe")
-  .option("-o, --out <file>", `Output path (default: <dir>/${MANIFEST_FILE})`)
+  // `--output`, not `--out`, to match `bundle`.
+  .option("-o, --output <file>", `Output path (default: <dir>/${MANIFEST_FILE})`)
   .option("-l, --label <text>", "Free-form name recorded in the manifest")
   .option(
     "-i, --ignore <file>",
@@ -70,10 +71,15 @@ export const manifestCommand = new Command("manifest")
     "--default-ignore",
     "Also apply the bundle default patterns (*.exe, OS junk, runtime dirs)",
   )
+  // One value per flag, collected. A variadic `<spec...>` consumed every
+  // argument after it, so `--archive a.zip:/A /data` took `/data` as a second
+  // spec and failed with "missing required argument 'dir'".
   .option(
-    "--archive <spec...>",
+    "--archive <spec>",
     "Read an archive in place instead of expecting it unpacked: " +
-      "<archive>:<serves>[:basename]. Repeatable.",
+      "<archive>:<serves>[:basename|:relative]. Repeat the flag for more.",
+    (value: string, previous: string[]) => [...previous, value],
+    [] as string[],
   )
   .option("--pretty", "Indent the JSON — larger, but readable in a diff")
   .option("--dry-run", "Walk and summarise, but write nothing")
@@ -90,7 +96,7 @@ export const manifestCommand = new Command("manifest")
       }
 
       const { matcher, ignoreFile } = await buildMatcher(root, opts);
-      const archives = parseArchives(opts.archive ?? []);
+      const archives = parseArchives(opts.archive);
 
       const start = Date.now();
       let lastTick = start;
@@ -109,7 +115,7 @@ export const manifestCommand = new Command("manifest")
             process.stdout.write(`${chalk.dim(`+ ${path}`)}\n`);
             return;
           }
-          // Throttled, and on stderr, so `--out -`-style piping stays clean.
+          // Throttled, and on stderr, so the stdout summary stays clean.
           if (Date.now() - lastTick < 250) return;
           lastTick = Date.now();
           process.stderr.write(`\r${chalk.dim(`${found.toLocaleString()} files…`)}    `);
@@ -150,7 +156,7 @@ export const manifestCommand = new Command("manifest")
         process.stdout.write(chalk.gray("\n--dry-run: nothing written.\n"));
         return;
       }
-      const target = opts.out ? resolve(opts.out) : resolve(root, MANIFEST_FILE);
+      const target = opts.output ? resolve(opts.output) : resolve(root, MANIFEST_FILE);
       await writeFile(target, text, "utf-8");
       process.stdout.write(`\nwritten to ${chalk.bold(target)}\n`);
     } catch (err) {
@@ -189,14 +195,30 @@ function warnAboutCaseCollisions(manifest: Parameters<typeof formatManifest>[0])
   }
 }
 
-function parseArchives(specs: string[]): ManifestArchive[] {
+/**
+ * Parse `<archive>:<serves>[:basename|:relative]`, from the right.
+ *
+ * Splitting on every `:` cut a Windows path — `C:\\x.zip:/drawings` became
+ * archive `C` — and silently discarded anything past a third part. Taking the
+ * optional entry mode off the end first and then splitting on the *last*
+ * remaining colon leaves any colon in the archive path alone.
+ */
+export function parseArchives(specs: string[]): ManifestArchive[] {
   return specs.map((spec) => {
-    const [archive, serves, entry] = spec.split(":");
-    if (!archive || !serves) {
-      throw new Error(`--archive ${spec}: expected <archive>:<serves>[:basename]`);
+    let rest = spec;
+    let entry: "basename" | "relative" | undefined;
+    const mode = /:(basename|relative)$/.exec(rest);
+    if (mode) {
+      entry = mode[1] as "basename" | "relative";
+      rest = rest.slice(0, mode.index);
     }
-    if (entry !== undefined && entry !== "basename" && entry !== "relative") {
-      throw new Error(`--archive ${spec}: entry must be "basename" or "relative"`);
+    const at = rest.lastIndexOf(":");
+    const archive = at > 0 ? rest.slice(0, at) : "";
+    const serves = at > 0 ? rest.slice(at + 1) : "";
+    if (!archive || !serves) {
+      throw new Error(
+        `--archive ${spec}: expected <archive>:<serves>[:basename|:relative]`,
+      );
     }
     return {
       archive,

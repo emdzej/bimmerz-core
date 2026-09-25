@@ -41,6 +41,33 @@ and its `close` event, which a real socket fills with a network round trip.
   every `reconnectDelayMs`, for ever, with nothing able to stop it. The client
   is now closed before the error is rethrown.
 
+### `@emdzej/bimmerz-cli` 0.2.0 — fixed before release
+
+0.2.0 has not been published, so these land in it rather than in a 0.2.1.
+
+- **`bimmerz bundle` zipped its own output.** The zip was opened before the
+  walk, and nothing excluded it, so `bimmerz bundle .` from inside an install
+  produced a zip whose only entry was `bimmerz-bundle.zip`. A second run also
+  bundled the first run's zip. The output is now skipped, compared as a real
+  path relative to the input: on macOS `/tmp` and `/var` are symlinks into
+  `/private`, so an input given one way and a cwd-relative output resolved the
+  other would not match as plain strings.
+- **One unreadable file aborted the whole bundle** and left a truncated zip —
+  no central directory — at the output path, with the file already counted as
+  kept. INPA holds files open on Windows, so `EBUSY`/`EACCES` is ordinary
+  there. Such files are now skipped and reported (`unreadable (EACCES)`), and
+  the zip is written to a hidden `.<name>.<pid>.partial` sibling that is
+  renamed into place only once complete, and deleted on any failure.
+- **`data manifest --archive` swallowed the directory argument.** It was
+  declared variadic, so `--archive a.zip:/A /data` read `/data` as a second
+  spec and failed with "missing required argument 'dir'". It now takes one
+  value per flag; repeat it for more. Specs are parsed from the right, so a
+  colon in the archive path — `C:\x.zip:/drawings` — no longer truncates it
+  to `C`, and `:relative` is accepted alongside `:basename`.
+- **`data manifest -o` is now `--output`**, matching `bundle`. It was
+  `--out`; nothing depends on it yet because 0.2.0 is unreleased.
+- **`bimmerz --version` said 0.1.0.** It is read from `package.json` now.
+
 ### Tests
 
 The three rpc packages had none. There are now 12, over a fake WebSocket
