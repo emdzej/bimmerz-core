@@ -1,91 +1,94 @@
-# bimmerz
+# bimmerz-core
 
-**Shared workspace for BMW tooling.** Common Svelte components, theme tokens,
-loggers, and utility packages consumed by [`inpax`](https://github.com/emdzej/inpax),
-[`ncsx`](https://github.com/emdzej/ncsx), [`ediabasx`](https://github.com/emdzej/ediabasx),
-and [`xbusx`](https://github.com/emdzej/xbusx).
+**The bimmerz UI kit, and the small shared packages of the bimmerz apps.** One look for PROBE, NavX Control,
+MS43-EMU, xbusx and the next ones: theme tokens, Svelte components, the design rules, and a skill that teaches an
+agent to follow them.
 
-Every package here is publishable and they share **one version**, released
-together. Apps in the sibling repos consume them as ordinary npm dependencies.
+Every package is published to npm and they share **one version**, released together.
 
 ## Packages
 
 | Package | Purpose |
 |---|---|
-| [`@emdzej/bimmerz-logger`](packages/logger) | Structured logger with pino-shape API. Hierarchical categories (`EDIABASX.parser` walks up to `EDIABASX`), runtime-mutable central config, pluggable sinks (console / pino / buffer / multi). No env reads — apps configure via `configureLogger({...})`. Tree-shake-friendly; web bundles don't ship pino. |
-| [`@emdzej/bimmerz-theme`](packages/theme) | Tailwind preset + CSS variables. `bg-base` / `bg-surface` / `text-foreground` / `border-divider` token system. Light/dark via class. |
-| [`@emdzej/bimmerz-ui`](packages/ui) | Svelte 5 components. Source-only — consumer apps compile via their own Vite. |
+| [`@emdzej/bimmerz-theme`](packages/theme) | Tailwind preset + `tokens.css`: the light/dark semantic tokens (`bg-surface`, `text-muted`, `border-divider` …), the accent (`--accent`), the M palette, fonts, shadows. |
+| [`@emdzej/bimmerz-ui`](packages/ui) | The Svelte 5 kit, source-only: `AppHeader`, `Button`, `IconButton`, `Segmented`, `Field`/`Input`/`Select`/`Textarea`/`Checkbox`, `FileDrop`, `Card`, `Notice`, `Badge`, `Popover`/`MenuItem`, `Dialog`, `ThemeToggle` + `initTheme`, `Icon`, `Blueprints`/`TileWatermark` (chassis drawings), `Credit`. The rules: [DESIGN.md](packages/ui/DESIGN.md). |
+| [`@emdzej/bimmerz-logger`](packages/logger), [`-ignore`](packages/ignore), [`-rpc-core`](packages/rpc-core), [`-rpc-uart`](packages/rpc-uart), [`-rpc-can`](packages/rpc-can) | The older shared runtime, kept for the apps that use it. PROBE carries its own newer forks (`@emdzej/probe-*`). |
+
+`apps/gallery` shows every component in both themes and any accent: `pnpm --filter @emdzej/bimmerz-gallery dev`
+(http://localhost:5195). It is the reference the apps are checked against.
+
+## Use it in an app
+
+```sh
+pnpm add @emdzej/bimmerz-theme @emdzej/bimmerz-ui @fontsource-variable/inter @fontsource-variable/jetbrains-mono
+```
+
+```ts
+// tailwind.config.ts
+import preset from "@emdzej/bimmerz-theme";
+export default {
+  presets: [preset],
+  content: ["./index.html", "./src/**/*.{ts,svelte}", "./node_modules/@emdzej/bimmerz-ui/src/**/*.{ts,svelte}"],
+};
+```
+
+```css
+/* src/app.css */
+@import "@emdzej/bimmerz-theme/tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+```ts
+// src/main.ts
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "./app.css";
+import { initTheme } from "@emdzej/bimmerz-ui";
+initTheme("myapp.theme"); // before mount: the first paint has the right theme
+```
+
+```ts
+// vite.config.ts: the kit is Svelte source, esbuild pre-bundling can't compile it
+optimizeDeps: { exclude: ["@emdzej/bimmerz-ui"] },
+```
+
+An app's own accent is two CSS variables, no Tailwind config: `:root { --accent: 6 182 212; --accent-muted: 14 116 144; }`.
+
+**Why source-only:** Svelte 5's compiled output depends on the consumer's compiler version and rune settings.
+Shipping `.svelte` source lets each app compile it with its own Svelte, keeps tree-shaking and HMR.
+
+## The design skill
+
+[`skills/bimmerz-ui-design`](skills/bimmerz-ui-design/SKILL.md) is a Claude Code skill: it points an agent at
+DESIGN.md and the gallery and tells it how to build and check bimmerz screens. Install it for every project:
+
+```sh
+ln -s "$PWD/skills/bimmerz-ui-design" ~/.claude/skills/bimmerz-ui-design
+```
 
 ## Develop
 
-```bash
-pnpm install                          # at the repo root
-pnpm build                            # build everything via turbo
-pnpm typecheck                        # tsc across all packages
-pnpm lint                             # eslint
-pnpm test                             # vitest
+```sh
+pnpm install && pnpm build && pnpm test
+pnpm check:versions          # every package on the root's version
 ```
 
-Per-package work uses the standard pnpm filter pattern:
+## Licence
 
-```bash
-pnpm --filter @emdzej/bimmerz-logger build
-pnpm --filter @emdzej/bimmerz-ui typecheck
-```
+bimmerz-core is dual-licensed:
 
-## Svelte component packaging — the source-only convention
+- **[GNU AGPL-3.0](LICENSE)**, free. Use, change and share it, commercially too, as long as anyone who gets a modified
+  version, or uses it over a network, can get its full source under the AGPL. Keep the attribution in
+  [NOTICE.md](NOTICE.md).
+- **A commercial licence** for closed-source products and services: see [COMMERCIAL.md](COMMERCIAL.md).
 
-`@emdzej/bimmerz-ui` ships **.svelte source files**, not pre-compiled JS.
-The consumer app's Vite + `@sveltejs/vite-plugin-svelte` compiles them.
+Contributions are accepted under [CONTRIBUTING.md](CONTRIBUTING.md). Versions up to 0.3.0 were published under
+PolyForm Noncommercial 1.0.0 and stay so.
 
-Why: Svelte 5's compiler output depends on the consumer's compiler version
-and rune config. Pre-compiling locks the output to a specific Svelte
-version and breaks tree-shaking + HMR. Source-only ships the canonical
-form, lets each app's build pick the right output.
+Not affiliated with BMW AG. No BMW data, logos or trademarks are included.
 
-The `package.json` exposes this via the `svelte` export condition:
+---
 
-```json
-{
-  "svelte": "./src/index.ts",
-  "exports": {
-    ".": { "svelte": "./src/index.ts", "types": "./src/index.ts", "import": "./src/index.ts" }
-  }
-}
-```
-
-Consumer apps should also tell `optimizeDeps` about the package so dev-server
-pre-bundling resolves cleanly:
-
-```ts
-// vite.config.ts
-optimizeDeps: {
-  include: ["@emdzej/bimmerz-ui"],
-}
-```
-
-This is the same convention `@emdzej/inpax-web-provider` uses successfully —
-copy that shape for any future Svelte package in this workspace.
-
-## Conventions
-
-- **TypeScript**: every package extends `tsconfig.build.json` from the root
-  (TS 5.7, `NodeNext` module/resolution, strict). Svelte packages override
-  to `@tsconfig/svelte` (`ESNext` / Bundler) because Vite plus
-  `verbatimModuleSyntax: false` is what the Svelte 5 compiler expects.
-- **Linting**: shared `eslint.config.js` at the root — TS-aware via
-  `typescript-eslint`. No app-specific overrides for now.
-- **Testing**: `vitest` from the root, picking up `packages/**/src/**/*.test.ts`.
-- **Versioning**: one version across every package, enforced by
-  `pnpm check:versions`. See [AGENTS.md](AGENTS.md#versioning).
-
-## License
-
-[PolyForm Noncommercial 1.0.0](./LICENSE) — same as the sibling repos. Free
-for noncommercial use (personal projects, research, hobby work). Commercial
-use needs a separate licence — open an issue if you need one.
-
-## Disclaimer
-
-This project is for educational and research purposes only. It is not
-affiliated with BMW AG.
+**Designed and built in Poland by [Michał Jaskólski](https://emdzej.pl)**

@@ -1,14 +1,26 @@
 {
   "files": [],
   "references": [
-    { "path": "./packages/logger" },
-    { "path": "./packages/theme" },
-    { "path": "./packages/ui" },
-    { "path": "./packages/ignore" },
-    { "path": "./packages/vfs" },
-    { "path": "./packages/rpc-core" },
-    { "path": "./packages/rpc-uart" },
-    { "path": "./packages/rpc-can" },
-    { "path": "./apps/cli" }
+    {
+      "path": "./packages/logger"
+    },
+    {
+      "path": "./packages/theme"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./packages/ignore"
+    },
+    {
+      "path": "./packages/rpc-core"
+    },
+    {
+      "path": "./packages/rpc-uart"
+    },
+    {
+      "path": "./packages/rpc-can"
+    }
   ]
 }

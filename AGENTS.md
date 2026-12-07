@@ -1,60 +1,27 @@
-# Agent orientation — bimmerz
+# Agent guidelines for bimmerz-core
 
-Shared workspace for BMW tooling. Common code (Svelte components, theme,
-logger, utilities) consumed by `inpax`, `ncsx`, `ediabasx`, `xbusx`.
+The bimmerz UI kit (`packages/theme`, `packages/ui`), its gallery (`apps/gallery`), the design rules
+(`packages/ui/DESIGN.md`) and the design skill (`skills/bimmerz-ui-design`). Plus the older shared runtime packages
+(logger, ignore, rpc-*), kept as they are.
 
-## Layout
+## Rules
 
-```
-bimmerz/
-├── packages/
-│   ├── logger/         — @emdzej/bimmerz-logger     (pino wrapper, isomorphic)
-│   ├── theme/          — @emdzej/bimmerz-theme      (Tailwind preset + CSS vars)
-│   └── ui/             — @emdzej/bimmerz-ui        (Svelte 5 components, source-only)
-├── eslint.config.js
-├── pnpm-workspace.yaml
-├── tsconfig.build.json — shared compiler options
-├── tsconfig.json       — project references entrypoint
-├── turbo.json
-└── vitest.config.ts
-```
+- **UI changes start here.** A component two apps need lives in `packages/ui/src`: export it from `index.ts`, show it
+  in `apps/gallery/src/Gallery.svelte` (both themes must look right), list it in DESIGN.md's component table.
+- **Tokens, not colours.** Components use the preset's tokens (`bg-surface`, `text-muted`, `border-divider`,
+  `accent` …). Status colours are rose / amber / emerald at low alpha. No app-specific accent: apps set `--accent`.
+- `packages/ui` ships `.svelte` source (no build step); `packages/theme` is built with `tsc`.
+- **One version for every package**, the root's. To bump, change the root and every `packages/*` and `apps/*`
+  package.json; `pnpm check:versions` fails if any disagree (CI and the publish workflow run it). A minor bump before
+  1.0 is where behaviour changes land. Publishing happens on a GitHub release (the owner's action).
+- **Never run `git tag`.** Tagging and releasing are the owner's.
+- **Licence:** AGPL-3.0-only plus a commercial licence (dual). Every package ships `LICENSE` + `NOTICE.md` and
+  `"license": "AGPL-3.0-only"`. Never add terms that restrict use.
+- **No BMW data** of any kind: no `.prg`/`.dat`/`.ipo`, firmware, logos or trademarks. The blueprint drawings are
+  our own outlines.
+- Every README and about screen carries the author credit ("Designed and built in Poland by Michał Jaskólski",
+  linked to https://emdzej.pl).
 
-## Hot reload / dev loop
+## Commands
 
-Apps that consume from this repo see changes after rebuilding the affected
-package — `tsc`-emitted packages (logger, theme) need a `pnpm --filter <name>
-build`; source-only Svelte packages (ui) just need the consumer's Vite to
-restart pick up the new file content.
-
-Local linking is handled by pnpm workspaces — sibling repos like `ediabasx`
-or `ncsx` add a `"file:../bimmerz/packages/X"` dependency (or `workspace:*`
-when they live in the same workspace). Until that integration lands here,
-consumer repos can publish-and-consume via npm pre-release tags.
-
-## Versioning
-
-**One version for every package**, carried by the root `package.json`. They
-are released together, so a consumer should never have to work out which
-combination of `bimmerz-*` versions is coherent — `^0.3.0` of each is.
-
-To bump, change the root and every `packages/*` and `apps/*` package.json to
-the same value; `pnpm check:versions` fails if any disagree, and so does CI
-and the publish workflow. A package that did not change still takes the new
-version. That costs an occasional no-op release and buys never having to ask.
-
-This replaced independent versioning in 0.3.0, the first lockstep release.
-Before 1.0 a minor bump is where features and fixes that change behaviour land.
-
-## Svelte packaging convention
-
-`@emdzej/bimmerz-ui` ships `.svelte` source, not pre-compiled JS. See
-[README.md](README.md) for the rationale + the `package.json` shape.
-
-## Don't add here
-
-- App-specific UI (per-chassis flows, per-protocol pickers — those stay in
-  the consuming app).
-- Anything that hardcodes a single app's accent colour. Per-app accents stay
-  in the consuming app's `tailwind.config.ts`.
-- BMW proprietary data of any kind. This repo runs through CI; nothing here
-  should reference a real `.prg`/`.dat`/`.ipo` file.
+`pnpm install && pnpm build && pnpm test` (turbo). The gallery: `pnpm --filter @emdzej/bimmerz-gallery dev`.

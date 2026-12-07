@@ -1,9 +1,9 @@
 {
   "name": "@emdzej/bimmerz-logger",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
-  "description": "Shared structured logger for the bimmerz family \u2014 pino-shape API, hierarchical categories, runtime-mutable config, pluggable sinks. No env reads, isomorphic (Node + browser), tree-shake-friendly.",
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "Shared structured logger for the bimmerz family — pino-shape API, hierarchical categories, runtime-mutable config, pluggable sinks. No env reads, isomorphic (Node + browser), tree-shake-friendly.",
+  "license": "AGPL-3.0-only",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -19,6 +19,8 @@
     }
   },
   "files": [
+    "LICENSE",
+    "NOTICE.md",
     "dist"
   ],
   "scripts": {

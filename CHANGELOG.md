@@ -6,6 +6,25 @@ Every package shares **one version** and is released together — see
 [AGENTS.md](AGENTS.md#versioning). Entries are grouped by package inside each
 release.
 
+## 0.4.0 — unreleased
+
+**bimmerz-core becomes the bimmerz UI kit**, taken from PROBE 1.0's look, so every app can share it.
+
+- **Licence: AGPL-3.0-only plus a commercial licence** (was PolyForm Noncommercial 1.0.0; 0.3.0 and earlier keep it).
+- **`@emdzej/bimmerz-theme`**: PROBE's tokens (slightly cooler light theme, deeper dark), the accent as CSS variables
+  (`--accent`, `--accent-muted`, blue by default; `bg-accent`, `ring-accent/20` work with no app config), the
+  search-field magnifier and `.font-hex`.
+- **`@emdzej/bimmerz-ui`**: the kit. New: `AppHeader`, `Button`, `IconButton`, `Segmented` (radios or links),
+  `Field`, `Input`, `Select`, `Textarea`, `Checkbox`, `FileDrop`, `Card`, `Notice`, `Badge`, `Spinner`, `Popover`,
+  `MenuItem`, `MenuSection`, `Dialog`, `ThemeToggle` with `initTheme`/`setTheme`/`cycleTheme`/`isDark`, `Icon`,
+  `GithubIcon`, `Credit`, the chassis blueprints (`Blueprints`, `TileWatermark`, `blueprintFor`, `blueprintUrl`,
+  `tinted`) and the class strings in `styles`. `DESIGN.md` has the rules; `svelte` and `@emdzej/bimmerz-theme` are
+  peers.
+- **`apps/gallery`**: every component on one page, both themes, any accent.
+- **`skills/bimmerz-ui-design`**: a Claude Code skill for building bimmerz UI.
+- **Removed** `@emdzej/bimmerz-vfs` (replaced by [csfs](https://github.com/emdzej/csfs)) and `@emdzej/bimmerz-cli`
+  (replaced by PROBE's `probe data bundle` / `probe data manifest`). Their 0.3.0 releases stay on npm.
+
 ## 0.3.0 — 2026-09-25
 
 **The first release with one version across every package.** Until now each

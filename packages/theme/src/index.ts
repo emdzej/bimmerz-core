@@ -8,9 +8,9 @@
  * `@emdzej/bimmerz-theme/tokens.css` so light / dark themes share one
  * Tailwind compile.
  *
- * Each app picks its own accent — ncsx (blue-600) vs inpax (blue-500)
- * vs ediabasx (cyan-500) vs xbusx — so the preset omits `accent` and
- * leaves the consumer's `tailwind.config.ts` to extend it.
+ * The accent (`bg-accent`, `text-accent`, `ring-accent/20`, `bg-accent-muted`)
+ * reads `--accent` / `--accent-muted`: blue by default (tokens.css), and an
+ * app or a module re-points it with two CSS variables, no Tailwind config.
  *
  * Usage in a consumer:
  *
@@ -19,14 +19,8 @@
  * import preset from "@emdzej/bimmerz-theme";
  * export default {
  *   presets: [preset],
- *   content: ["./index.html", "./src/**\/*.{ts,svelte}"],
- *   theme: {
- *     extend: {
- *       colors: {
- *         accent: { DEFAULT: "#2563eb", muted: "#1e40af" }, // per-app
- *       },
- *     },
- *   },
+ *   // the kit's components are Svelte source: let Tailwind see their classes
+ *   content: ["./index.html", "./src/**\/*.{ts,svelte}", "./node_modules/@emdzej/bimmerz-ui/src/**\/*.{ts,svelte}"],
  * };
  *
  * // app/src/app.css
@@ -66,6 +60,12 @@ export const bimmerzPreset: Partial<Config> = {
         "m-light": "rgb(var(--m-light) / <alpha-value>)",
         "m-dark": "rgb(var(--m-dark) / <alpha-value>)",
         "m-red": "rgb(var(--m-red) / <alpha-value>)",
+
+        // The app's accent, from `--accent` / `--accent-muted` (tokens.css has the default).
+        accent: {
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          muted: "rgb(var(--accent-muted) / <alpha-value>)",
+        },
       },
       backgroundImage: {
         // Canonical bimmerz brand gradient (135°, light → dark →
@@ -79,8 +79,18 @@ export const bimmerzPreset: Partial<Config> = {
       borderColor: {
         DEFAULT: "rgb(var(--theme-border-subtle) / <alpha-value>)",
       },
+      // Flat with a hint of depth: hairline cards, a softer lift for hover / popovers.
+      boxShadow: {
+        card: "0 1px 2px rgb(15 23 42 / 0.04), 0 1px 1px rgb(15 23 42 / 0.03)",
+        lift: "0 8px 24px -8px rgb(15 23 42 / 0.18), 0 2px 6px rgb(15 23 42 / 0.06)",
+      },
+      // Interface in Inter; codes, part numbers, hex and INPA screens in JetBrains Mono. Apps bundle both
+      // (`@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono`); the system fonts are fallbacks.
       fontFamily: {
+        sans: ["Inter Variable", "Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
         mono: [
+          "JetBrains Mono Variable",
+          "JetBrains Mono",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",

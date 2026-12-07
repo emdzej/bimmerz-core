@@ -1,26 +1,53 @@
 /**
- * Public surface of `@emdzej/bimmerz-ui` — Svelte 5 components +
- * helper types shared across the bimmerz app family.
- *
- * Components are exported as `.svelte` source. The consumer app's
- * Vite + svelte-plugin compiles them — pre-compiling locks the
- * output to a specific Svelte version and breaks tree-shaking, HMR,
- * and rune handling.
- *
- * Tokens (`bg-surface`, `text-foreground`, etc.) come from
- * `@emdzej/bimmerz-theme`'s Tailwind preset; the consumer app must
- * have that preset applied for these components to render correctly.
+ * `@emdzej/bimmerz-ui`: the bimmerz UI kit. Svelte 5 components shipped as source; the consumer's Vite compiles
+ * them. Styling is Tailwind against `@emdzej/bimmerz-theme`'s preset and tokens, so the app must use that preset
+ * and add this package's `src` to its Tailwind `content`. The rules behind the components are in DESIGN.md.
  */
 
+// Brand
 export { default as Brand } from "./Brand.svelte";
 export { default as MStripe } from "./MStripe.svelte";
+export { default as Credit } from "./Credit.svelte";
 
-/* Embedded-mode lifecycle hook — shared across every dongle-hosted
-   app (dashx / ediabasx / inpax / ncsx). Browser builds keep the
-   manual Connect button; embedded builds wire this hook into
-   App.svelte to auto-connect on mount + auto-disconnect on
-   beforeunload + auto-reconnect with backoff on transient drops. */
-export {
-  useEmbeddedAutoConnect,
-  type AutoConnectOptions,
-} from "./useEmbeddedAutoConnect.svelte.js";
+// App frame
+export { default as AppHeader } from "./AppHeader.svelte";
+export { default as ThemeToggle } from "./ThemeToggle.svelte";
+export { theme, initTheme, isDark, setTheme, cycleTheme, type ThemeChoice } from "./theme.svelte.js";
+
+// Controls
+export { default as Button } from "./Button.svelte";
+export { default as IconButton } from "./IconButton.svelte";
+export { default as Segmented } from "./Segmented.svelte";
+export { default as Field } from "./Field.svelte";
+export { default as Input } from "./Input.svelte";
+export { default as Select } from "./Select.svelte";
+export { default as Textarea } from "./Textarea.svelte";
+export { default as Checkbox } from "./Checkbox.svelte";
+export { default as FileDrop } from "./FileDrop.svelte";
+
+// Surfaces and overlays
+export { default as Card } from "./Card.svelte";
+export { default as Notice } from "./Notice.svelte";
+export { default as Badge } from "./Badge.svelte";
+export { default as Spinner } from "./Spinner.svelte";
+export { default as Popover } from "./Popover.svelte";
+export { default as MenuItem } from "./MenuItem.svelte";
+export { default as MenuSection } from "./MenuSection.svelte";
+export { default as Dialog } from "./Dialog.svelte";
+
+// Icons
+export { default as Icon, ICONS, type IconName } from "./Icon.svelte";
+export { default as GithubIcon } from "./GithubIcon.svelte";
+
+// Blueprints (chassis outline drawings)
+export { default as Blueprints } from "./Blueprints.svelte";
+export { default as TileWatermark } from "./TileWatermark.svelte";
+export { blueprintFor, blueprintUrl, BLUEPRINT_KEYS } from "./blueprints.js";
+export { tinted, type TintOptions } from "./tint.js";
+
+// Class strings for the rare native control
+export { field, fieldSm, focusRing, panel, eyebrow } from "./styles.js";
+
+/* Embedded-mode lifecycle hook, for apps hosted on the bimmerz dongle: auto-connect on mount, disconnect on
+   unload, reconnect with backoff on transient drops. */
+export { useEmbeddedAutoConnect, type AutoConnectOptions } from "./useEmbeddedAutoConnect.svelte.js";
