@@ -51,7 +51,7 @@ watchSystemTheme(() => applyTheme("system"));
 ### Semantic theme tokens
 
 Light/dark via the `dark` class on `<html>`. Slate-tinted neutrals matching the
-hub.bimmerz.app + bimmerz.app site palettes.
+bimmerz.app site palette.
 
 | Tailwind class | Purpose |
 |---|---|

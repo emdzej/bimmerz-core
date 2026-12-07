@@ -6,8 +6,8 @@
  *      `--m-dark` / `--m-red` — used for brand accents, the M-stripe
  *      page-top signature, and the canonical hero-text gradient.
  *      These are identity colours, NOT theme colours: they don't
- *      change between light and dark. Match the hub.bimmerz.app and
- *      bimmerz.app site palettes verbatim.
+ *      change between light and dark. Match the bimmerz.app site
+ *      palette verbatim.
  *
  *   2. Slate-tinted neutrals for the light / dark theme themselves.
  *      Light is the `:root` baseline; dark is layered onto the
@@ -39,7 +39,7 @@
 
     /* Light theme — slate-tinted near-white background with the
      * cards a touch brighter and the page a touch warmer than the
-     * cards. Matches hub.bimmerz.app's foreground/background. */
+     * cards. */
     --theme-bg: 246 247 250;
     --theme-surface: 255 255 255;
     --theme-elevated: 241 243 247;
@@ -53,8 +53,7 @@
   .dark {
     /* Dark theme — deep navy with a barely-perceptible blue cast so
      * the M-palette accents (which sit on this background) feel
-     * native rather than imported. Matches hub.bimmerz.app's dark
-     * tokens. */
+     * native rather than imported. */
     --theme-bg: 10 14 26;
     --theme-surface: 17 23 39;
     --theme-elevated: 26 34 56;
@@ -91,7 +90,7 @@
 /**
  * M-stripe — the three-band horizontal bar BMW M cars carry on the
  * kidney grille and side skirts, and the visual signature
- * bimmerz.app + the hub use pinned to the top of every page.
+ * bimmerz apps carry pinned to the top of the page.
  *
  * Usage:
  *
@@ -126,8 +125,8 @@
 
 /**
  * `m-gradient-text` — paint text with the canonical bimmerz brand
- * gradient (light blue → dark blue → red, 135°). Same treatment the
- * hub's "bimmerz" wordmark and bimmerz.app's hero name use.
+ * gradient (light blue → dark blue → red, 135°). Same treatment
+ * bimmerz.app's hero name uses.
  *
  * Apply to any text element to mark it as the brand:
  *

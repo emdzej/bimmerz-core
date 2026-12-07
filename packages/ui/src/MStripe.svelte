@@ -3,7 +3,7 @@
    * BMW M tricolour stripe — three thin bars in the canonical
    * light-blue / dark-blue / red order, identical to the signature
    * carried on M cars' kidney grilles and side skirts and the visual
-   * top-bar bimmerz.app + hub.bimmerz.app both use.
+   * top-bar bimmerz.app uses.
    *
    * Renders a `<div role="presentation">` with the `.m-stripe` /
    * `.m-stripe__band--{light|dark|red}` classes from
