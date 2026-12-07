@@ -17,6 +17,7 @@
     disabled = false,
     onfile,
     onclear,
+    ...rest
   }: {
     /** `.bin,.ori`: extensions the picker offers and drops must match; empty takes anything. */
     accept?: string;
@@ -32,6 +33,9 @@
     onfile: (file: File) => void;
     /** Shows a Clear button on the chip when given. */
     onclear?: () => void;
+    /** Anything else (`data-testid`, `id`) goes on the drop zone. */
+    [attr: `data-${string}`]: unknown;
+    id?: string;
   } = $props();
 
   let input: HTMLInputElement;
@@ -88,6 +92,7 @@
   tabindex={disabled ? -1 : 0}
   aria-label={name ? `${name}: click or drop to replace` : label}
   aria-disabled={disabled}
+  {...rest}
   class="group relative flex w-full items-center rounded-xl border transition {large
     ? 'min-h-[14rem] flex-col justify-center gap-3 p-10 text-center'
     : 'gap-3 px-3 py-2.5'} {disabled

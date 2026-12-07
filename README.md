@@ -11,7 +11,7 @@ Every package is published to npm and they share **one version**, released toget
 | Package | Purpose |
 |---|---|
 | [`@emdzej/bimmerz-theme`](packages/theme) | Tailwind preset + `tokens.css`: the light/dark semantic tokens (`bg-surface`, `text-muted`, `border-divider` …), the accent (`--accent`), the M palette, fonts, shadows. |
-| [`@emdzej/bimmerz-ui`](packages/ui) | The Svelte 5 kit, source-only: `AppHeader`, `Button`, `IconButton`, `Segmented`, `Field`/`Input`/`Select`/`Textarea`/`Checkbox`, `FileDrop`, `Card`, `Notice`, `Badge`, `Popover`/`MenuItem`, `Dialog`, `ThemeToggle` + `initTheme`, `Icon`, `Blueprints`/`TileWatermark` (chassis drawings), `Credit`. The rules: [DESIGN.md](packages/ui/DESIGN.md). |
+| [`@emdzej/bimmerz-ui`](packages/ui) | The Svelte 5 kit, source-only: `AppHeader`, `Button`, `IconButton`, `Segmented`, `Field`/`Input`/`Select`/`Textarea`/`Checkbox`, `FileDrop`, `Card`, `Notice`, `Badge`, `Popover`/`MenuItem`, `Dialog`, `ThemeToggle` + `initTheme`, `Icon`, `Credit`; the chassis drawings (`Blueprints`, `TileWatermark`, `blueprintFor`) from `@emdzej/bimmerz-ui/blueprints`, a separate entry so apps that don't show them don't ship 3 MB of images. The rules: [DESIGN.md](packages/ui/DESIGN.md). |
 | [`@emdzej/bimmerz-logger`](packages/logger), [`-ignore`](packages/ignore), [`-rpc-core`](packages/rpc-core), [`-rpc-uart`](packages/rpc-uart), [`-rpc-can`](packages/rpc-can) | The older shared runtime, kept for the apps that use it. PROBE carries its own newer forks (`@emdzej/probe-*`). |
 
 `apps/gallery` shows every component in both themes and any accent: `pnpm --filter @emdzej/bimmerz-gallery dev`

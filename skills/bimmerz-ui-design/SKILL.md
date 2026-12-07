@@ -23,7 +23,7 @@ it and an app disagree, the app is what's out of date.
    `pnpm --filter @emdzej/bimmerz-gallery dev` in bimmerz-core (port 5195). Check `packages/ui/src/index.ts` for the
    real exports and props: never invent a component or a prop.
 2. **Use the kit first.** Buttons, fields, notices, cards, menus, dialogs, file drops, the header, the theme toggle,
-   icons and blueprints come from `@emdzej/bimmerz-ui`. Colours, shadows and fonts come from the preset's tokens
+   and icons come from `@emdzej/bimmerz-ui`; the chassis drawings from `@emdzej/bimmerz-ui/blueprints` (import that entry only where a drawing is shown: it carries about 3 MB of images). Colours, shadows and fonts come from the preset's tokens
    (`bg-surface`, `text-muted`, `border-divider`, `accent` …), never raw `gray-*`/`slate-*`/hex.
 3. **Missing piece?** If two apps need it, add it to the kit (bimmerz-core `packages/ui/src`, export it from
    `index.ts`, show it in `apps/gallery/src/Gallery.svelte`, mention it in DESIGN.md's component table), then use

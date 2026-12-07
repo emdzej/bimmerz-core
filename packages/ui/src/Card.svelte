@@ -5,6 +5,7 @@
    * already `relative overflow-hidden` and a `group`.
    */
   import type { Snippet } from "svelte";
+  import type { HTMLAttributes } from "svelte/elements";
 
   let {
     href,
@@ -13,6 +14,7 @@
     selected = false,
     class: cls = "",
     children,
+    ...rest
   }: {
     href?: string;
     onclick?: (e: MouseEvent) => void;
@@ -21,7 +23,7 @@
     selected?: boolean;
     class?: string;
     children: Snippet;
-  } = $props();
+  } & Omit<HTMLAttributes<HTMLElement>, "class" | "children" | "onclick"> = $props();
 
   const PAD = { none: "", sm: "p-3", md: "p-4", lg: "p-6" };
   const interactive = $derived(!!href || !!onclick);
@@ -37,9 +39,9 @@
 </script>
 
 {#if href}
-  <a {href} class={classes}>{@render children()}</a>
+  <a {href} class={classes} {...rest}>{@render children()}</a>
 {:else if onclick}
-  <button type="button" class="w-full {classes}" {onclick}>{@render children()}</button>
+  <button type="button" class="w-full {classes}" {onclick} {...rest}>{@render children()}</button>
 {:else}
-  <div class={classes}>{@render children()}</div>
+  <div class={classes} {...rest}>{@render children()}</div>
 {/if}

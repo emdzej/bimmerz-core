@@ -92,7 +92,7 @@ No Tailwind config change.
 
 | Need | Use |
 |---|---|
-| an action | `Button` (`primary` once per view, `secondary`, `ghost`, `danger`; `size="sm"` in toolbars) |
+| an action | `Button` (`primary` once per view, `secondary`, `ghost`, `danger`; `size="sm"` in toolbars). It is `type="button"` unless told otherwise: a form's submit needs `type="submit"` |
 | an icon-only action | `IconButton` with a `label` |
 | one of a few options, or the places | `Segmented` (radios, or links with `href`) |
 | a form row | `Field` around `Input` / `Select` / `Textarea`; `Checkbox` |
@@ -104,7 +104,7 @@ No Tailwind config change.
 | a modal question or a long form | `Dialog` (actions in `footer`, primary last) |
 | busy | `Spinner` next to words |
 | icons | `Icon` (one set, 24 grid, 1.8 stroke); add new ones to the kit, not inline |
-| chassis drawings | `blueprintFor()` / `blueprintUrl()`, `TileWatermark`, `Blueprints` |
+| chassis drawings | `blueprintFor()` / `blueprintUrl()`, `TileWatermark`, `Blueprints`, from `@emdzej/bimmerz-ui/blueprints` (a separate entry: the drawings are about 3 MB, so an app that never shows one doesn't import it and ships none) |
 
 When a pattern repeats in two apps, it belongs in the kit. When it is specific to one app (an INPA screen, a flash
 plan), it stays in the app but uses the kit's tokens and components inside.

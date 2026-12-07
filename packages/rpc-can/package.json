@@ -1,6 +1,6 @@
 {
   "name": "@emdzej/bimmerz-rpc-can",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "description": "Typed client for the bimmerz-box dongle's /rpc/can/<n> endpoint. Classical CAN frames, no FD. Built on @emdzej/bimmerz-rpc-core.",
   "license": "AGPL-3.0-only",

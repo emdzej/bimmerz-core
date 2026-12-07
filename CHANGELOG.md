@@ -6,6 +6,24 @@ Every package shares **one version** and is released together — see
 [AGENTS.md](AGENTS.md#versioning). Entries are grouped by package inside each
 release.
 
+## 0.5.0 — unreleased
+
+From porting NavX Control onto the kit.
+
+### `@emdzej/bimmerz-ui`
+
+- **Breaking: the chassis drawings moved to their own entry**, `@emdzej/bimmerz-ui/blueprints` (`Blueprints`,
+  `TileWatermark`, `blueprintFor`, `blueprintUrl`, `BLUEPRINT_KEYS`). Importing anything from the main entry used to
+  pull all 31 drawings (2.7 MB) into the build, even for an app that never shows one: a button-only build now has
+  72 KB of assets instead of 2.7 MB. `tinted` stays in the main entry. Move those imports to the new path.
+- `Notice`, `FileDrop`, `Card` and `Badge` pass other attributes (`data-testid`, `id`, `aria-*`) to their outer
+  element.
+- DESIGN.md: `Button` is `type="button"` by default, so a form's submit needs `type="submit"`.
+
+### `@emdzej/bimmerz-theme`
+
+No changes; released at 0.5.0 with the rest.
+
 ## 0.4.0 — 2026-12-07
 
 **bimmerz-core becomes the bimmerz UI kit**, taken from PROBE 1.0's look, so every app can share it.

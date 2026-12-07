@@ -6,7 +6,6 @@
   import {
     AppHeader,
     Badge,
-    Blueprints,
     Button,
     Card,
     Checkbox,
@@ -28,11 +27,9 @@
     Spinner,
     Textarea,
     ThemeToggle,
-    TileWatermark,
-    blueprintUrl,
-    BLUEPRINT_KEYS,
     type IconName,
   } from "@emdzej/bimmerz-ui";
+  import { Blueprints, TileWatermark, blueprintUrl, BLUEPRINT_KEYS } from "@emdzej/bimmerz-ui/blueprints";
 
   const ACCENTS = [
     { value: "blue", label: "Blue", rgb: "59 130 246", muted: "29 78 216" },
@@ -158,7 +155,7 @@
           {#snippet actions()}<Button size="sm">Try again</Button>{/snippet}
         </Notice>
       {/if}
-      <Notice tone="warning">The checksum doesn't match this file's version. It may be a different software level.</Notice>
+      <Notice tone="warning" data-testid="gallery-warning">The checksum doesn't match this file's version. It may be a different software level.</Notice>
       <Notice tone="info">Scripts come from <code>EC-APPS/INPA/SGDAT</code> in your data folder.</Notice>
       <Notice tone="success" title="Written">All 3 modules coded and verified.</Notice>
       <div class="flex flex-wrap gap-2">

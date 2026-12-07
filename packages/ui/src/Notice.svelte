@@ -5,6 +5,7 @@
    * happened, then what to do.
    */
   import type { Snippet } from "svelte";
+  import type { HTMLAttributes } from "svelte/elements";
   import Icon from "./Icon.svelte";
 
   type Tone = "error" | "warning" | "info" | "success";
@@ -16,6 +17,7 @@
     class: cls = "",
     children,
     actions,
+    ...rest
   }: {
     tone?: Tone;
     title?: string;
@@ -25,7 +27,7 @@
     children?: Snippet;
     /** Buttons under the text. */
     actions?: Snippet;
-  } = $props();
+  } & Omit<HTMLAttributes<HTMLDivElement>, "class" | "children" | "title"> = $props();
 
   const TONES: Record<Tone, string> = {
     error: "border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-200",
@@ -41,7 +43,7 @@
   };
 </script>
 
-<div class="flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-[13px] {TONES[tone]} {cls}" role={tone === "error" ? "alert" : "status"}>
+<div class="flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-[13px] {TONES[tone]} {cls}" role={tone === "error" ? "alert" : "status"} {...rest}>
   {#if icon}<span class="mt-px {ICON_TONE[tone]}"><Icon name={tone} class="h-4 w-4" /></span>{/if}
   <div class="min-w-0 flex-1">
     {#if title}<p class="font-semibold">{title}</p>{/if}

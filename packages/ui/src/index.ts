@@ -39,10 +39,8 @@ export { default as Dialog } from "./Dialog.svelte";
 export { default as Icon, ICONS, type IconName } from "./Icon.svelte";
 export { default as GithubIcon } from "./GithubIcon.svelte";
 
-// Blueprints (chassis outline drawings)
-export { default as Blueprints } from "./Blueprints.svelte";
-export { default as TileWatermark } from "./TileWatermark.svelte";
-export { blueprintFor, blueprintUrl, BLUEPRINT_KEYS } from "./blueprints.js";
+// Blueprints (chassis outline drawings) are a separate entry, `@emdzej/bimmerz-ui/blueprints`: the drawings are
+// about 3 MB a bundler includes as soon as they are imported. `tinted` (no images of its own) stays here.
 export { tinted, type TintOptions } from "./tint.js";
 
 // Class strings for the rare native control

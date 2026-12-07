@@ -1,6 +1,6 @@
 {
   "name": "@emdzej/bimmerz-ui",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "description": "The bimmerz UI kit: Svelte 5 components (header, buttons, fields, notices, cards, menus, dialogs, file drop, blueprints) on the bimmerz theme. Source-only: the consumer's Vite compiles them.",
   "license": "AGPL-3.0-only",
@@ -11,6 +11,11 @@
       "types": "./src/index.ts",
       "svelte": "./src/index.ts",
       "import": "./src/index.ts"
+    },
+    "./blueprints": {
+      "types": "./src/blueprints-entry.ts",
+      "svelte": "./src/blueprints-entry.ts",
+      "import": "./src/blueprints-entry.ts"
     },
     "./DESIGN.md": "./DESIGN.md"
   },
@@ -30,7 +35,7 @@
   },
   "peerDependencies": {
     "svelte": "^5.0.0",
-    "@emdzej/bimmerz-theme": "^0.4.0"
+    "@emdzej/bimmerz-theme": "^0.5.0"
   },
   "devDependencies": {
     "@tsconfig/svelte": "^5.0.4",
