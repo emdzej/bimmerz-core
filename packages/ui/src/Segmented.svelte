@@ -9,6 +9,7 @@
     disabled = false,
     label,
     size = "sm",
+    onchange,
     class: cls = "",
   }: {
     value: T | undefined;
@@ -18,6 +19,8 @@
     label: string;
     /** `sm` for panels and tabs, `md` for the header's main navigation. */
     size?: "sm" | "md";
+    /** Called with the new value when the user picks one (radios only). */
+    onchange?: (value: T) => void;
     class?: string;
   } = $props();
 
@@ -45,7 +48,10 @@
         title={o.title}
         disabled={disabled || o.disabled}
         class="rounded-md font-medium transition disabled:cursor-not-allowed disabled:opacity-40 {item} {look(on)}"
-        onclick={() => (value = o.value)}>{o.label}</button
+        onclick={() => {
+          value = o.value;
+          onchange?.(o.value);
+        }}>{o.label}</button
       >
     {/each}
   </div>

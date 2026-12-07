@@ -1,8 +1,9 @@
 <script lang="ts">
   /**
-   * A modal: dimmed backdrop, a centred card with a title bar, the body (scrolls), an optional footer for actions
-   * (primary last, on the right). Escape and a click on the backdrop close it unless `dismissable` is false (a
-   * flash in progress).
+   * A modal: dimmed backdrop, a centred card with a title bar (a small caps title and one line of description), the
+   * body (scrolls), an optional footer bar for actions: primary last, on the right; put `mr-auto` on anything that
+   * belongs on the left (Reset). Escape and a click on the backdrop close it unless `dismissable` is false (a write
+   * in progress).
    */
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
@@ -10,27 +11,33 @@
   let {
     open = $bindable(false),
     title,
+    description = "",
     size = "md",
     dismissable = true,
     onclose,
     class: cls = "",
+    bodyClass = "px-5 py-4 text-sm",
     children,
     footer,
     header,
   }: {
     open?: boolean;
     title: string;
-    size?: "sm" | "md" | "lg" | "xl";
+    /** One line under the title: what this dialog does. */
+    description?: string;
+    size?: "sm" | "md" | "lg" | "xl" | "full";
     dismissable?: boolean;
     onclose?: () => void;
     class?: string;
+    /** The body's padding and type; `p-0` when the body lays out its own sections. */
+    bodyClass?: string;
     children: Snippet;
     footer?: Snippet;
     /** Extra content in the title bar, before the close button (tabs). */
     header?: Snippet;
   } = $props();
 
-  const SIZES = { sm: "max-w-md", md: "max-w-xl", lg: "max-w-3xl", xl: "max-w-5xl" };
+  const SIZES = { sm: "max-w-md", md: "max-w-xl", lg: "max-w-2xl", xl: "max-w-3xl", full: "max-w-5xl" };
   let card = $state<HTMLElement>();
 
   function close(): void {
@@ -66,9 +73,12 @@
       aria-modal="true"
       aria-label={title}
     >
-      <div class="flex shrink-0 items-center gap-3 border-b border-divider px-5 py-3">
-        <h2 class="text-[15px] font-semibold">{title}</h2>
-        <div class="ml-auto flex items-center gap-2">
+      <div class="flex shrink-0 items-start gap-3 border-b border-divider px-5 py-3.5">
+        <div class="min-w-0">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-muted">{title}</h2>
+          {#if description}<p class="mt-0.5 text-xs text-faint">{description}</p>{/if}
+        </div>
+        <div class="ml-auto flex shrink-0 items-center gap-2">
           {@render header?.()}
           {#if dismissable}
             <button type="button" class="rounded-md p-1 text-faint transition hover:bg-elevated hover:text-foreground" aria-label="Close" onclick={close}
@@ -77,8 +87,8 @@
           {/if}
         </div>
       </div>
-      <div class="min-h-0 flex-1 overflow-auto px-5 py-4 text-sm">{@render children()}</div>
-      {#if footer}<div class="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-divider px-5 py-3">{@render footer()}</div>{/if}
+      <div class="min-h-0 flex-1 overflow-auto {bodyClass}">{@render children()}</div>
+      {#if footer}<div class="flex shrink-0 flex-wrap items-center justify-end gap-2 rounded-b-2xl border-t border-divider bg-elevated/40 px-5 py-3">{@render footer()}</div>{/if}
     </div>
   </div>
 {/if}

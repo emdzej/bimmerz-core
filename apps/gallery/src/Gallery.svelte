@@ -209,7 +209,7 @@
   <footer class="border-t border-divider px-6 py-4"><Credit /></footer>
 </div>
 
-<Dialog bind:open={dialog} title="Write coding">
+<Dialog bind:open={dialog} title="Write coding" description="Writes the new coding to the selected modules.">
   <p class="text-muted">This writes the new coding to 3 modules. The car must stay on until it finishes.</p>
   {#snippet footer()}
     <Button variant="ghost" onclick={() => (dialog = false)}>Cancel</Button>

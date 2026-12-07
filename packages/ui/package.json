@@ -30,7 +30,7 @@
   },
   "peerDependencies": {
     "svelte": "^5.0.0",
-    "@emdzej/bimmerz-theme": "workspace:^"
+    "@emdzej/bimmerz-theme": "^0.4.0"
   },
   "devDependencies": {
     "@tsconfig/svelte": "^5.0.4",
