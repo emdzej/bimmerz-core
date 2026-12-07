@@ -10,7 +10,10 @@ const cache = new Map<string, Promise<string>>();
 export interface TintOptions {
   /** Any canvas colour; its alpha multiplies the lines' alpha. */
   color: string;
-  /** Fade the edges: an elliptical gradient, opaque inside `inner`, gone by `outer` (fractions of the half-size). */
+  /**
+   * Fade the edges: an elliptical gradient, opaque inside `inner`, gone by `outer` (fractions of the half-size,
+   * 0–1; values outside are clamped, and `inner` never passes `outer`).
+   */
   fade?: { cx: number; cy: number; inner: number; outer: number };
 }
 
@@ -47,10 +50,13 @@ async function paint(src: string, { color, fade }: TintOptions): Promise<string>
     ctx.save();
     ctx.translate(w * fade.cx, h * fade.cy);
     ctx.scale(w / 2, h / 2);
+    // Canvas gradient stops must be in 0–1 (anything else throws IndexSizeError).
+    const outer = Math.min(1, Math.max(0, fade.outer));
+    const inner = Math.min(outer, Math.max(0, fade.inner));
     const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
     g.addColorStop(0, "#000");
-    g.addColorStop(fade.inner, "#000");
-    g.addColorStop(fade.outer, "rgba(0,0,0,0)");
+    g.addColorStop(inner, "#000");
+    g.addColorStop(outer, "rgba(0,0,0,0)");
     ctx.fillStyle = g;
     ctx.fillRect(-2, -2, 4, 4);
     ctx.restore();

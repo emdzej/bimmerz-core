@@ -24,6 +24,7 @@
     Popover,
     Segmented,
     Select,
+    SideNav,
     Spinner,
     Textarea,
     ThemeToggle,
@@ -51,6 +52,7 @@
   let dialog = $state(false);
   let menu = $state(false);
   let notice = $state(true);
+  let section = $state("modules");
 </script>
 
 <div class="flex min-h-full flex-col" style="--accent: {a.rgb}; --accent-muted: {a.muted}">
@@ -99,6 +101,30 @@
         <Button size="sm" variant="ghost">Reset</Button>
         <Button size="sm" variant="danger">Delete</Button>
         <Button size="sm" href="#link">A link</Button>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-semibold">Side navigation</h2>
+      <div class="flex h-80 overflow-hidden rounded-xl border border-divider bg-base">
+        <SideNav
+          label="Flash"
+          value={section}
+          onchange={(id) => (section = id)}
+          storageKey="bimmerz-gallery.sidenav"
+          groups={[
+            {
+              title: "OEM flash",
+              items: [
+                { id: "modules", label: "Modules", icon: "folder" },
+                { id: "plan", label: "Plan", icon: "file", detail: "7508292" },
+                { id: "check", label: "Check", icon: "check", disabled: true, disabledReason: "Check: pick a module first" },
+              ],
+            },
+            { title: "Low level", items: [{ id: "bootmode", label: "Bootmode", icon: "plug" }] },
+          ]}
+        />
+        <main class="flex-1 p-6 text-sm text-muted">Section: <span class="font-mono text-foreground">{section}</span></main>
       </div>
     </section>
 

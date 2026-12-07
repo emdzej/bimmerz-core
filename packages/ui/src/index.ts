@@ -34,6 +34,7 @@ export { default as Popover } from "./Popover.svelte";
 export { default as MenuItem } from "./MenuItem.svelte";
 export { default as MenuSection } from "./MenuSection.svelte";
 export { default as Dialog } from "./Dialog.svelte";
+export { default as SideNav, type SideNavGroup, type SideNavItem } from "./SideNav.svelte";
 
 // Icons
 export { default as Icon, ICONS, type IconName } from "./Icon.svelte";

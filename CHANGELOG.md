@@ -6,6 +6,24 @@ Every package shares **one version** and is released together — see
 [AGENTS.md](AGENTS.md#versioning). Entries are grouped by package inside each
 release.
 
+## 0.6.0 — unreleased
+
+From NavX Control's port.
+
+### `@emdzej/bimmerz-ui`
+
+- **`SideNav`**: the floating section sidebar PROBE's Flash and NavX Control both carried — groups, the accent bar,
+  collapsible to icons (kept under `storageKey`), disabled sections with a reason, an optional mono `detail` after
+  a label. Icons are a kit name or an SVG path.
+- **`Credit`** matches the apps' footers: the name is a plain underlined link in the surrounding colour (was a
+  medium-weight muted link), and it renders inline (`<span>`, was `<p>`) so it can share a line with the licence.
+- **`tinted()`**: `fade.inner` / `fade.outer` are clamped to 0–1; an `outer` above 1 used to throw
+  `IndexSizeError`.
+
+### `@emdzej/bimmerz-theme`
+
+No changes; released at 0.6.0 with the rest.
+
 ## 0.5.0 — 2026-12-07
 
 From porting NavX Control onto the kit.

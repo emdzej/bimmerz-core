@@ -101,6 +101,7 @@ No Tailwind config change.
 | a state or a version | `Badge` |
 | a surface or a tile | `Card` (with `href`/`onclick` it lifts on hover; add `TileWatermark` for the blueprint corner) |
 | a menu or a panel under a button | `Popover` + `MenuItem` + `MenuSection` |
+| a place with several sections | `SideNav`: the floating sidebar left of the content, grouped, collapsible (`storageKey` keeps it); disabled sections say why |
 | a modal question or a long form | `Dialog` (actions in `footer`, primary last) |
 | busy | `Spinner` next to words |
 | icons | `Icon` (one set, 24 grid, 1.8 stroke); add new ones to the kit, not inline |
