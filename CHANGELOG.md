@@ -6,7 +6,7 @@ Every package shares **one version** and is released together — see
 [AGENTS.md](AGENTS.md#versioning). Entries are grouped by package inside each
 release.
 
-## 0.4.0 — unreleased
+## 0.4.0 — 2026-12-07
 
 **bimmerz-core becomes the bimmerz UI kit**, taken from PROBE 1.0's look, so every app can share it.
 
