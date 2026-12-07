@@ -6,7 +6,7 @@ Every package shares **one version** and is released together — see
 [AGENTS.md](AGENTS.md#versioning). Entries are grouped by package inside each
 release.
 
-## 0.6.0 — unreleased
+## 0.6.0 — 2026-12-07
 
 From NavX Control's port.
 
